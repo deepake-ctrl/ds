@@ -1,0 +1,74 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score
+
+# Load dataset
+data = pd.read_csv("data.csv")
+
+# -------------------------------
+# 🔹 1. EDA (Exploratory Data Analysis)
+# -------------------------------
+
+print("First 5 rows:")
+print(data.head())
+
+print("\nDataset Info:")
+print(data.info())
+
+print("\nStatistical Summary:")
+print(data.describe())
+
+print("\nMissing Values:")
+print(data.isnull().sum())
+
+# -------------------------------
+# 🔹 2. Visualization
+# -------------------------------
+
+# Histogram
+data.hist(figsize=(8,6))
+plt.show()
+
+# Scatter plot (change column names accordingly)
+plt.scatter(data.iloc[:,0], data.iloc[:,1])
+plt.xlabel("Feature 1")
+plt.ylabel("Feature 2")
+plt.title("Scatter Plot")
+plt.show()
+
+# -------------------------------
+# 🔹 3. Data Preprocessing
+# -------------------------------
+
+# Fill missing values (if any)
+data = data.fillna(data.mean())
+
+# Split features and target
+X = data.iloc[:, :-1]
+y = data.iloc[:, -1]
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Scaling
+sc = StandardScaler()
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+# -------------------------------
+# 🔹 4. Model (Classification)
+# -------------------------------
+
+model = LogisticRegression()
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+# Accuracy
+print("\nAccuracy:", accuracy_score(y_test, y_pred))
